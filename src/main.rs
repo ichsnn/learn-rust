@@ -11,6 +11,7 @@ fn main() {
 
     // Mutable Variable
     let mut x = 7;
+    println!("The value of x: {x}");
     x = 10; // can overwrite the value of x, if x is mutable variable
     println!("The value of x: {x}");
     // ---------------------------------------------------------------------------
