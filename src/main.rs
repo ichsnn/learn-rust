@@ -1,5 +1,11 @@
 // Common Programming Language
 
+use std::{
+    collections::btree_map::Values,
+    fmt::{Debug, Display},
+    iter::Enumerate,
+};
+
 fn main() {
     // Variable and Mutability
 
@@ -35,8 +41,138 @@ fn main() {
     let spaces = "    "; // has a string type
     println!("Spaces type is {}", std::any::type_name_of_val(spaces));
     let spaces = spaces.len(); // has number type
-    println!("Space length: {}, type is {}", spaces, std::any::type_name_of_val(&spaces));
+    println!(
+        "Space length: {}, type is {}",
+        spaces,
+        std::any::type_name_of_val(&spaces)
+    );
 
     // let mut spaces = "    ";
     // spaces  = spaces.len(); // will compile-time error because different type
+
+    // ---------------------------------------------------------------------------
+
+    // Data Types
+    let guess: u32 = "42".parse().expect("Not a number!"); // we should add "u32" annotation shown in the preceding code. If we don't add u32, Rust will display the error which mean compiler needs more information to know which type we want to use.
+    println!(
+        "Guess is {}, the type is {}",
+        guess,
+        std::any::type_name_of_val(&guess)
+    );
+
+    // Floating Point Types
+    let x = 2.0; // f64
+    println!(
+        "The value of x is {}, the type is {}",
+        x,
+        std::any::type_name_of_val(&x)
+    );
+    let y: f32 = 3.0; // f32
+    println!(
+        "The value of y is {}, the type is {}",
+        y,
+        std::any::type_name_of_val(&y)
+    );
+
+    // Numeric Operations
+    // addition
+    let sum = 5 + 10;
+    println!("{sum}");
+
+    // subtraction
+    let difference = 95.5 - 4.3;
+    println!("{difference}");
+
+    // multiplication
+    let product = 4 * 30;
+    println!("{product}");
+
+    // division
+    let quotient = 56.7 / 32.2;
+    println!("{quotient}");
+    let truncated = -5 / 3;
+    println!("{truncated}");
+
+    // remainder
+    let remainder = 43 % 5;
+    println!("{remainder}");
+
+    // The Boolean Type
+    let t = true;
+    println!("The value of t is {t}");
+    let f: bool = false;
+    println!("The value of f is {f}");
+
+    // The Character Type
+    let c = 'z';
+    println!("{c}");
+    let z: char = 'Z';
+    println!("{z}");
+    let emote_batu = '🗿';
+    println!("{emote_batu}");
+
+    // Compound Types
+
+    // The tuple type
+    // A tuple is a general way of grouping together a number of values with a variety of types into one compound type. Tuples have a fixed length: Once declared, they cannot grow or shrink in size.
+    let tup: (i32, f64, u8) = (500, 6.4, 1);
+    let (x, y, z) = tup;
+    println!(
+        "The value of x is {}, The value of y is {}, and The value of z is {}",
+        x, y, z
+    );
+
+    let x: (i32, f64, u8) = (500, 6.4, 1);
+    let five_hundred = x.0;
+    let six_point_four = x.1;
+    let one = x.2;
+    println!(
+        "five hunder {}, six point four {}, one {}",
+        five_hundred, six_point_four, one
+    );
+
+    // The array type
+    // Another way to have a collection of multiple values is with an array. Unlike a tuple, every element of an array must have the same type. Unlike arrays in some other languages, arrays in Rust have a fixed length.
+    let a = [1, 2, 3, 4, 5];
+    let months = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "Mei",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ];
+
+    fn print_array_value<T: Display>(items: &[T]) {
+        for (index, value) in items.iter().enumerate() {
+            println!("Index {index} = {value}")
+        }
+    }
+
+    print_array_value(&a);
+
+    print_array_value(&months);
+
+    let b: [i32; 3] = [1, 2, 3];
+    print_array_value(&b);
+
+    // Different between tuple and array is tuple can store different data types while the array is only store same data types
+
+    let a = [3; 5]; // The array named a will contain 5 elements that will all be set to the value 3 initially. This is the same as writing let a = [3, 3, 3, 3, 3]; but in a more concise way.
+    print_array_value(&a);
+
+    // Array Element Access
+    // An array is a single chunk of memory of a known, fixed size that can be allocated on the stack. You can access elements of an array using indexing, like this:
+    let a = [1, 2, 3, 4, 5];
+    let first = a[0];
+    let last = a[4];
+    print_array_value(&a);
+    println!("First is {first}");
+    println!("Last is {last}");
 }
