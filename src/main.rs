@@ -195,6 +195,91 @@ fn main() {
 
     let x_plus_one = plus_one(10);
     println!("X plus one is {x_plus_one}");
+    // -------------------------------------------------------------
+
+    // Control Flow
+
+    // if expressions
+    let number = 3;
+
+    if number < 5 {
+        println!("condition was true");
+    } else {
+        println!("condition was false");
+    }
+
+    if number != 0 {
+        println!("number is not zero");
+    } else {
+        println!("number is zero");
+    }
+
+    if number % 2 == 1 {
+        println!("number is odd");
+    } else {
+        println!("number is even");
+    }
+
+    // Using if in let Statement
+    let a = if number % 2 == 1 { "odd" } else { "even" }; // only work for same type
+    println!("a is {a}");
+
+    // Repetition with loop
+
+    // Returning values from loops
+    let mut counter = 0;
+    let result = loop {
+        counter += 1;
+        println!("again! {counter}");
+        if counter == 10 {
+            break counter * 2;
+        }
+    };
+    println!("The result is {result}");
+
+    // Disambiguating with Loop Labels
+    let mut count = 0;
+    'counting_up: loop {
+        println!("count = {count}");
+        let mut remaining = 10;
+
+        loop {
+            println!("remaining = {remaining}");
+            if remaining == 9 {
+                break;
+            }
+            if count == 2 {
+                break 'counting_up;
+            }
+            remaining -= 1;
+        }
+        count += 1;
+    }
+    println!("End count = {count}");
+
+    // Streamlining Conditional Loop with while
+    let mut number = 3;
+    while number != 0 {
+        println!("{number}");
+
+        number -= 1;
+    }
+    println!("LIFTOFF!!!");
+
+    // Looping Through a Collection with for
+    let a = [10, 20, 30, 40, 50];
+    let mut index = 0;
+
+    while index < 5 {
+        println!("the value is: {}", a[index]);
+        index += 1;
+    }
+
+    for number in (1..4).rev() {
+        println!("{number}");
+    }
+
+    println!("LIFTOFF!!!");
 }
 
 // Functions
