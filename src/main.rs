@@ -1,8 +1,6 @@
 // Common Programming Language
 
-use std::
-    fmt::Display
-;
+use std::fmt::Display;
 
 fn main() {
     // Variable and Mutability
@@ -173,4 +171,49 @@ fn main() {
     print_array_value(&a);
     println!("First is {first}");
     println!("Last is {last}");
+    // --------------------------------------------------------
+
+    // Functions
+    another_function();
+
+    // Parameters
+    another_function_2(10);
+
+    print_labeled_measurement(30, 'k');
+
+    // Statements and Expressions
+    let x = {
+        let y = 3;
+        y + 1 // retun value of y+1 for x variable, dont add semicolon ";" to return
+    };
+    println!("The value of x is {x}");
+
+    // Functions with return values
+    let x = five();
+    println!("The value of x is {x}");
+    println!("Five is {}", five());
+
+    let x_plus_one = plus_one(10);
+    println!("X plus one is {x_plus_one}");
+}
+
+// Functions
+fn another_function() {
+    println!("Another functions.");
+}
+
+fn another_function_2(x: i32) {
+    println!("The value of x is: {x}");
+}
+
+fn print_labeled_measurement(value: i32, unit_label: char) {
+    println!("The measurement is: {value}{unit_label}");
+}
+
+fn five() -> i32 {
+    5
+}
+
+fn plus_one(x: i32) -> i32 {
+    x + 1
 }
