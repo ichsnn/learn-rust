@@ -15,7 +15,7 @@ fn main() {
         let n: u32 = match input.trim().parse() {
             Ok(num) => num,
             Err(_) => {
-                println!("Not a number");
+                println!("Not valid");
                 continue;
             },
         };
