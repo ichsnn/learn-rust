@@ -39,18 +39,21 @@ fn main() {
     // The reason is that types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make. That means there’s no reason we would want to prevent x from being valid after we create the variable y. In other words, there’s no difference between deep and shallow copying here, so calling clone wouldn’t do anything different from the usual shallow copying, and we can leave it out.
 
     // Ownership and Functions
-    let s = String::from("hello");
-    takes_ownership(s);
+    let s = String::from("hello"); // s come into scope
+    takes_ownership(s); // s's value moves into the the function
+    //  ... and so is no longer valid here
+    // println!("{s}"); // not valid
 
-    let x = 5;
-    makes_copy(x);
-
+    let x = 5; // x come into scope
+    makes_copy(x); // x does NOT move into the function,
+    // so it's okay to use x afterwards
+    println!("{x}"); // valid
 } // this scope is now over, and is no longer valid
 
 fn takes_ownership(some_string: String) {
-  println!("{some_string}");
+    println!("{some_string}");
 }
 
 fn makes_copy(some_integer: i32) {
-  println!("{some_integer}");
+    println!("{some_integer}");
 }
