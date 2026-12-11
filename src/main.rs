@@ -48,7 +48,18 @@ fn main() {
     makes_copy(x); // x does NOT move into the function,
     // so it's okay to use x afterwards
     println!("{x}"); // valid
+
+    // Return Values and Scope
+    let s1 = gives_ownership(); // gives_ownership moves its return value into s1
+    let s2 = String::from("hello"); // s2 comes into scopes
+    println!("{s2}");
+    let s3 = takes_and_gives_back(s2); //s2 is moved into takes_and_give_back, which also moves its return value into s3
+
+    println!("{s1}");
+    // println!("{s2}"); // the value has moved
+    println!("{s3}");
 } // this scope is now over, and is no longer valid
+// s3 goes out of scope and is dropped, s2 was moved, so nothing happens, s1 goes out of scope and is dropped
 
 fn takes_ownership(some_string: String) {
     println!("{some_string}");
@@ -56,4 +67,13 @@ fn takes_ownership(some_string: String) {
 
 fn makes_copy(some_integer: i32) {
     println!("{some_integer}");
+}
+
+fn gives_ownership() -> String { // gives_ownership will move its return value into the function that calls it
+    let some_string = String::from("yours"); // some_string come into scope
+    return some_string; // some_string is returned and moves out to the calling function
+}
+
+fn takes_and_gives_back(a_string: String) -> String { // this function takes a String and returns a String. a_string comes into scope
+    return a_string; // a_string is returned and moves out to be calling function
 }
