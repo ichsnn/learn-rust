@@ -58,6 +58,11 @@ fn main() {
     println!("{s1}");
     // println!("{s2}"); // the value has moved
     println!("{s3}");
+
+    let s1 = String::from("hello");
+    let (s2, len) = calculate_length(s1);
+    println!("{s2}");
+    println!("{len}");
 } // this scope is now over, and is no longer valid
 // s3 goes out of scope and is dropped, s2 was moved, so nothing happens, s1 goes out of scope and is dropped
 
@@ -76,4 +81,10 @@ fn gives_ownership() -> String { // gives_ownership will move its return value i
 
 fn takes_and_gives_back(a_string: String) -> String { // this function takes a String and returns a String. a_string comes into scope
     return a_string; // a_string is returned and moves out to be calling function
+}
+
+fn calculate_length(s: String) -> (String, usize) {
+  let length = s.len();
+  // return (s, s.len()); // s cannot use double because has borrowed
+  return (s, length);
 }
