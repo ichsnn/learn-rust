@@ -35,6 +35,10 @@ fn main() {
 
     // Because the string literal *are* string slices already this work too, whiteout the slice syntax
     let word = get_first_word(&my_literal_string);
+    
+    let a = [1, 2, 3, 4, 5];
+    let slice = &a[1..3];
+    assert_eq!(slice, &[2, 3]);
 }
 
 fn first_word(s: &String) -> usize {
