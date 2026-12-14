@@ -2,10 +2,32 @@
 
 struct User {
     active: bool,
-    username: String,
+    username: String, // we can use &str, because not lifetimes type, should have reference like String
     email: String,
     sign_in_count: u64,
 }
+
+// Creating different types with tuple structs
+struct Color(i32, i32, i32);
+struct Point(i32, i32, i32);
+
+trait PrintTuple {
+    fn print(&self) {}
+}
+
+impl PrintTuple for Color {
+    fn print(&self) {
+        println!("Color({}, {}, {})", self.0, self.1, self.2);
+    }
+}
+
+impl PrintTuple for Point {
+    fn print(&self) {
+        println!("Point({}, {}, {})", self.0, self.1, self.2);
+    }
+}
+
+struct AlwaysEqual;
 
 fn main() {
     let user1 = User {
@@ -29,7 +51,21 @@ fn main() {
     println!("{}", user2.email);
 
     let user3 = build_user(String::from("Rock"), String::from("Star"));
-    print_user(user3);
+    // print_user(user3); if we do below this will error, value used here after move, use clone instead
+
+    let user4 = User {
+        username: String::from("user4"),
+        ..user3
+    };
+    print_user(user4);
+
+    let black = Color(0, 0, 0);
+    let origin = Point(0, 0, 0);
+    print_tuple_struct(black);
+    print_tuple_struct(origin);
+
+    // Defining Unit-Like Structs
+    let subject = AlwaysEqual;
 }
 
 fn build_user(email: String, username: String) -> User {
@@ -48,4 +84,8 @@ fn print_user(user: User) {
     println!("name: {}", user.username);
     println!("email: {}", user.email);
     println!("sign in count: {}", user.sign_in_count);
+}
+
+fn print_tuple_struct<T: PrintTuple>(value: T) {
+    value.print();
 }
