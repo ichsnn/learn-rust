@@ -1,10 +1,18 @@
 // an example program using structs
 
-fn main() {
-    let rect = (30, 50);
-    eprintln!("The area of the rectangle is {}.", area(rect));
+struct Rectangle {
+    width: u32,
+    height: u32,
 }
 
-fn area(dimensions: (u32, u32)) -> u32 {
-    dimensions.0 * dimensions.1
+fn main() {
+    let rect = Rectangle {
+        width: 30,
+        height: 50,
+    };
+    eprintln!("The area of the rectangle is {}.", area(&rect));
+}
+
+fn area(rectangle: &Rectangle) -> u32 {
+    rectangle.width * rectangle.height
 }
